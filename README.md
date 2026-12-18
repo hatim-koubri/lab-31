@@ -1,62 +1,46 @@
-# TP 31 — RabbitMQ avec Spring Boot
+# TP 31 — Microservices Spring Boot avec RabbitMQ
 
-## Mini-projet 1 — Messages JSON
+## Mini-projet 1 — Producer/Consumer JSON
 
-RabbitMQ doit tourner sur `localhost:5672`.
+### Image 1 — Requête Producer
 
-Lancer `spring-rabbitmq-consumer`, puis `spring-rabbitmq-producer`.
+<img width="1556" height="522" alt="1" src="image/1/1.png" />
 
-Producer : `http://localhost:8123/publish`
+### Image 2 — Exchange RabbitMQ
 
-Méthode : `POST`
+<img width="1856" height="170" alt="2" src="image/1/2.png" />
 
-```json
-{
-  "message": "je suis Hatim de 2ite"
-}
-```
+### Image 3 — Queue et binding RabbitMQ
 
-Réponse attendue : `Message Published`.
+<img width="856" height="560" alt="3" src="image/1/3.png" />
 
-Exchange : `2ite_micro_message_exchange` (topic)  
-Queue : `2ite_micro_message_queue`  
-Routing key : `message_routingKey`
+### Image 4 — Message reçu par le Consumer
 
-| Capture | Image |
-|---|---|
-| Requête et réponse du Producer | ![Producer](image/1/1.png) |
-| Échange RabbitMQ | ![Exchange RabbitMQ](image/1/2.png) |
-| Queue et binding RabbitMQ | ![Queue et binding](image/1/3.png) |
-| Message reçu par le Consumer | ![Consumer](image/1/4.png) |
+<img width="1177" height="657" alt="4" src="image/1/4.png" />
 
-## Mini-projet 2 — Messages JSON et MySQL
+## Mini-projet 2 — Producer/Consumer avec MySQL
 
-RabbitMQ et MySQL doivent tourner. Créer la base `testdb` dans MySQL.
+### Image 1 — Requête Producer
 
-Lancer `microservices-messaging-consumer`, puis `microservices-messaging-producer`.
+<img width="1551" height="531" alt="1" src="image/2/1.png" />
 
-Producer : `http://localhost:8081/api/produce`
+### Image 2 — Logs Producer
 
-Méthode : `POST`
+<img width="1865" height="276" alt="2" src="image/2/2.png" />
 
-```json
-{
-  "userId": "1",
-  "userName": "Hatim"
-}
-```
+### Image 3 — Message reçu et persisté par le Consumer
 
-Exchange : `user.exchange` (direct)  
-Queue : `user.queue`  
-Routing key : `user.routingkey`
+<img width="1800" height="125" alt="3" src="image/2/3.png" />
 
-Le Consumer enregistre les messages reçus dans la base `testdb`, table `user`.
+### Image 4 — Données enregistrées dans MySQL
 
-| Capture | Image |
-|---|---|
-| Requête et réponse du Producer | ![Producer](image/2/1.png) |
-| Logs du Producer | ![Logs Producer](image/2/2.png) |
-| Message reçu et enregistré par le Consumer | ![Logs Consumer](image/2/3.png) |
-| Données persistées dans MySQL | ![Table MySQL](image/2/4.png) |
-| Exchange RabbitMQ | ![Exchange RabbitMQ](image/2/5.png) |
-| Queue et binding RabbitMQ | ![Queue et binding](image/2/6.png) |
+<img width="1196" height="737" alt="4" src="image/2/4.png" />
+
+### Image 5 — Exchange RabbitMQ
+
+<img width="892" height="687" alt="5" src="image/2/5.png" />
+
+### Image 6 — Queue et binding RabbitMQ
+
+<img width="1130" height="687" alt="6" src="image/2/6.png" />
+
